@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Simulacro de defensa · DonaTrack</title><style>
+:root{--fondo:#faf3dc;--papel:#fffaea;--tinta:#26251f;--suave:#6b6757;--linea:#d9cfae;--verde:#2c6e36;--naranja:#c8571b;--codigo:#efe6c6}
+@media (prefers-color-scheme:dark){:root{--fondo:#1c1b17;--papel:#24231e;--tinta:#efe9d6;--suave:#a8a290;--linea:#3d3a30;--verde:#8fd07f;--naranja:#f0935a;--codigo:#2f2d26}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.6 -apple-system,"Segoe UI",Inter,system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:2;background:var(--tinta);padding:.6rem 1rem;display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}
+nav a{color:var(--fondo);text-decoration:none;opacity:.75}nav a.aqui,nav a:hover{opacity:1;text-decoration:underline}
+main{max-width:60rem;margin:0 auto;padding:1.5rem 1.25rem 5rem}
+h1{font-size:2rem;line-height:1.2;margin:.5rem 0 1rem}
+h2{font-size:1.4rem;margin:2.5rem 0 .75rem;padding-bottom:.3rem;border-bottom:2px solid var(--tinta)}
+h3{font-size:1.1rem;margin:1.75rem 0 .5rem;color:var(--verde)}
+p,li{text-wrap:pretty}a{color:var(--verde)}
+strong{font-weight:650}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--codigo);padding:.1em .3em;border-radius:3px}
+pre{background:var(--tinta);color:var(--fondo);padding:1rem;border-radius:6px;overflow-x:auto;font-size:.82rem;line-height:1.45}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:1rem 0;padding:.6rem 1rem;border-left:4px solid var(--naranja);background:var(--papel);color:var(--suave)}
+blockquote p{margin:.3rem 0}
+.tabla{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--papel)}
+th,td{border:1px solid var(--linea);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--codigo);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+@media print{nav{display:none}body{background:#fff;color:#000;font-size:10.5pt}main{max-width:none;padding:0}h2{break-after:avoid}tr,blockquote,pre{break-inside:avoid}.tabla{overflow:visible}a{color:inherit;text-decoration:none}}
+@page{margin:14mm}
+</style></head>
+<body><nav><a href="index.html">Inicio</a><a href="01-guia-de-defensa.html">Guía de defensa</a><a href="02-preguntas-trampa.html">Preguntas trampa</a><a href="03-puntos-debiles.html">Puntos débiles</a><a href="04-mapa-conceptos-materia.html">Conceptos de la materia</a><a href="05-hoja-de-una-pagina.html">Hoja de una página</a><a href="07-flujos.html">Flujos</a><a href="08-casos-limite.html">Casos límite</a><a href="09-charla-con-el-profesor.html">La charla con el profesor</a><a href="simulacro.html" class="aqui">Simulacro</a></nav><main><style>
+.sim h1{margin-bottom:.25rem}
+.sim .bajada{color:var(--suave);margin:0 0 1.5rem}
+.panel{background:var(--papel);border:1px solid var(--linea);border-radius:8px;padding:1.25rem;margin-bottom:1rem}
+.panel h2{border:0;margin:0 0 .75rem;font-size:1rem;text-transform:uppercase;letter-spacing:.04em;color:var(--suave)}
+.fichas{display:flex;flex-wrap:wrap;gap:.5rem}
+.fichas label{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--linea);border-radius:999px;padding:.35rem .8rem;cursor:pointer;font-size:.92rem;user-select:none}
+.fichas input{accent-color:var(--verde)}
+.fichas label:has(input:checked){border-color:var(--verde);background:var(--codigo)}
+.fichas small{color:var(--suave)}
+button{font:inherit;border:1px solid var(--tinta);background:var(--tinta);color:var(--fondo);border-radius:6px;padding:.6rem 1.1rem;cursor:pointer;min-height:44px}
+button.sec{background:transparent;color:var(--tinta)}
+button:focus-visible,.fichas label:focus-within{outline:3px solid var(--naranja);outline-offset:2px}
+button kbd{font:.75em ui-monospace,monospace;opacity:.65;margin-left:.4rem}
+.fila{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.avance{display:flex;justify-content:space-between;color:var(--suave);font-size:.9rem;margin-bottom:.5rem;font-variant-numeric:tabular-nums}
+.reloj{height:6px;background:var(--linea);border-radius:3px;overflow:hidden;margin-bottom:1rem}
+.reloj i{display:block;height:100%;width:100%;background:var(--verde);transform-origin:left}
+.reloj.fin i{background:var(--naranja)}
+.pregunta{font-size:1.55rem;line-height:1.3;font-weight:650;margin:.25rem 0 1rem;text-wrap:balance}
+.etiqueta{font-size:.78rem;text-transform:uppercase;letter-spacing:.05em;color:var(--verde);font-weight:650}
+.trampa{display:inline-block;background:var(--naranja);color:#fff;border-radius:4px;padding:.05rem .45rem;font-size:.75rem;margin-left:.5rem;letter-spacing:.04em}
+.respuesta{border-top:1px dashed var(--linea);margin-top:1rem;padding-top:.5rem}
+.respuesta p:first-child{margin-top:.5rem}
+.guia{color:var(--suave);font-size:.92rem;margin:.25rem 0 1rem}
+.nota{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem;margin-top:1rem}
+.nota .bien{background:var(--verde);border-color:var(--verde);color:var(--fondo)}
+.nota .mal{background:var(--naranja);border-color:var(--naranja);color:#fff}
+.total{font-size:2.6rem;font-weight:700;line-height:1;margin:.25rem 0;font-variant-numeric:tabular-nums}
+.flojas li{margin:.35rem 0}
+[hidden]{display:none!important}
+@media (max-width:520px){.nota{grid-template-columns:1fr}.pregunta{font-size:1.3rem}}
+</style>
+
+<div class="sim">
+  <h1>Simulacro de defensa</h1>
+  <p class="bajada">Contestá <strong>en voz alta</strong>, como frente al profesor, y recién después mirá la respuesta. Fórmula: elegimos → descartamos → por qué → qué cuesta.</p>
+
+  <section id="armado">
+    <div class="panel">
+      <h2>Temas</h2>
+      <div class="fichas" id="temas"></div>
+    </div>
+    <div class="panel">
+      <h2>Ronda</h2>
+      <div class="fichas" id="filtros">
+        <label><input type="radio" name="cuales" value="todas" checked> Todas</label>
+        <label><input type="radio" name="cuales" value="trampas"> Solo las trampa</label>
+        <label><input type="radio" name="cuales" value="flojas"> Las que no domino <small id="cuantasFlojas"></small></label>
+      </div>
+      <div class="fichas" style="margin-top:.75rem">
+        <label><input type="radio" name="largo" value="10" checked> 10 preguntas</label>
+        <label><input type="radio" name="largo" value="20"> 20</label>
+        <label><input type="radio" name="largo" value="0"> Todas</label>
+      </div>
+      <div class="fichas" style="margin-top:.75rem">
+        <label><input type="radio" name="tiempo" value="30"> 30 s</label>
+        <label><input type="radio" name="tiempo" value="45" checked> 45 s por respuesta</label>
+        <label><input type="radio" name="tiempo" value="60"> 60 s</label>
+        <label><input type="radio" name="tiempo" value="0"> Sin reloj</label>
+      </div>
+    </div>
+    <div class="fila">
+      <button id="empezar">Empezar la ronda</button>
+      <button class="sec" id="borrar">Borrar mi progreso</button>
+      <span id="estado" class="guia" role="status"></span>
+    </div>
+  </section>
+
+  <section id="ronda" hidden>
+    <div class="avance"><span id="cuenta"></span><span id="segundos"></span></div>
+    <div class="reloj" id="reloj"><i></i></div>
+    <div class="panel">
+      <span class="etiqueta" id="tema"></span><span class="trampa" id="esTrampa" hidden>Trampa</span>
+      <p class="pregunta" id="pregunta"></p>
+      <div id="antes">
+        <p class="guia">Decila en voz alta. Cuando termines, mirá la respuesta.</p>
+        <div class="fila">
+          <button id="ver">Mostrar respuesta <kbd>espacio</kbd></button>
+          <button class="sec" id="salir">Terminar acá</button>
+        </div>
+      </div>
+      <div id="despues" hidden>
+        <div class="respuesta" id="respuesta"></div>
+        <div class="nota">
+          <button class="bien" data-nota="2">La sabía <kbd>1</kbd></button>
+          <button class="sec" data-nota="1">A medias <kbd>2</kbd></button>
+          <button class="mal" data-nota="0">No la sabía <kbd>3</kbd></button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="cierre" hidden>
+    <div class="panel">
+      <h2>Resultado de la ronda</h2>
+      <p class="total" id="total"></p>
+      <p class="guia" id="detalle"></p>
+    </div>
+    <div class="panel" id="cajaFlojas">
+      <h2>Para repasar</h2>
+      <ul class="flojas" id="flojas"></ul>
+    </div>
+    <div class="fila">
+      <button id="repetir">Repetir las flojas</button>
+      <button class="sec" id="volver">Armar otra ronda</button>
+    </div>
+  </section>
+</div>
+
+<script>
+const PREGUNTAS = [{"n":1,"seccion":"Arquitectura general","pregunta":"¿Por qué microservicios y no un monolito? ¿No es sobreingeniería para un TP?","respuesta":"\u003cp>Las entregas 3 y 4 pedían desplegar Logística sola, pausarla y que el resto siguiera andando; eso es despliegue independiente y aislamiento de fallas, que un monolito no da. Evaluamos monolito modular (65 puntos), capas clásicas (72) y hexagonal estricta (74). El costo es real: complejidad operativa, consistencia eventual y más infraestructura. Con otra consigna, un monolito modular era defendible.\u003c/p>","trampa":false},{"n":2,"seccion":"Arquitectura general","pregunta":"¿Cómo definieron los límites de cada servicio?","respuesta":"\u003cp>Por contexto de negocio (bounded context): registrar y asignar (Donaciones), mover (Logística), premiar (Incentivos) y avisar (Notificaciones). Cada uno tiene su modelo y su base. Alta cohesión adentro, bajo acoplamiento entre ellos: se conocen solo por contratos de eventos.\u003c/p>","trampa":false},{"n":3,"seccion":"Arquitectura general","pregunta":"¿Es arquitectura hexagonal?","respuesta":"\u003cp>No estricta. Es capas con puertos y adaptadores: controladores, servicios de aplicación, modelo de dominio e infraestructura. La hexagonal estricta, con un módulo por capa, multiplicaba módulos y mapeos en cuatro servicios. \u003cstrong>Trampa:\u003c/strong> hay fugas reconocidas: los repositorios en memoria viven dentro del paquete de dominio y el dominio importa algún DTO. Está anotado en el ADR como consecuencia negativa.\u003c/p>","trampa":true},{"n":4,"seccion":"Arquitectura general","pregunta":"¿Qué pasa si se cae un servicio?","respuesta":"\u003cp>Depende de cuál. Si cae Notificaciones o Incentivos, los eventos esperan en su cola (durable) y se procesan al volver. Si cae Donaciones, no se pueden registrar ni asignar donaciones, pero lo público que no dependa de ella sigue. Con dos réplicas, Swarm reemplaza la que cae. Si cae la máquina, PostgreSQL o RabbitMQ, se cae todo o gran parte: son puntos únicos de falla.\u003c/p>","trampa":false},{"n":5,"seccion":"Arquitectura general","pregunta":"¿Tienen alta disponibilidad?","respuesta":"\u003cp>\u003cstrong>Trampa:\u003c/strong> no. Tenemos réplicas de proceso y reinicio automático en un solo nodo. Eso cubre la caída de un proceso, no la del servidor ni la de las bases, que corren con una réplica. Alta disponibilidad real pediría varios nodos y bases replicadas.\u003c/p>","trampa":true},{"n":6,"seccion":"Arquitectura general","pregunta":"¿Qué dice el teorema CAP sobre su sistema?","respuesta":"\u003cp>CAP habla de datos replicados ante una partición de red; aplicado a nuestro caso, lo correcto es hablar de consistencia eventual. Entre servicios elegimos disponibilidad y tolerancia a particiones, y aceptamos consistencia eventual: un cambio en Donaciones tarda en verse en Notificaciones. Dentro de cada servicio hay consistencia fuerte con transacciones ACID. En el rate limit también priorizamos disponibilidad: si Redis cae, fail-open.\u003c/p>","trampa":false},{"n":7,"seccion":"Arquitectura general","pregunta":"¿Qué es \u003ccode>common-lib\u003c/code>? ¿No acopla los servicios?","respuesta":"\u003cp>Es un shared kernel \u003cstrong>técnico\u003c/strong>: trazabilidad, manejo de errores, base de agregados y eventos, seguridad. Sin lógica de negocio ni DTOs de dominio. Descartamos un kernel extendido (despliegue acoplado) y cero código compartido (duplicación). \u003cstrong>Trampa:\u003c/strong> el \u003ccode>ErrorCatalog\u003c/code> tiene códigos de error de cada servicio (139 en total), así que un error nuevo obliga a recompilar todos. Es una fuga que reconocemos.\u003c/p>","trampa":true},{"n":8,"seccion":"Arquitectura general","pregunta":"¿Por qué tantos ADR en estado «propuesto»?","respuesta":"\u003cp>Porque separamos el estado de la decisión del estado de la implementación. «Aceptado» lo pone solo una persona del grupo al revisar formalmente; hay 49 aceptados y unos 120 propuestos, casi todos implementados. La revisión formal de los de las últimas entregas quedó pendiente por plazo.\u003c/p>","trampa":false},{"n":9,"seccion":"Comunicación y mensajería","pregunta":"¿Por qué RabbitMQ y no Kafka?","respuesta":"\u003cp>RabbitMQ es un broker de mensajes con ruteo flexible (exchanges y routing keys), que es lo que necesitábamos: comandos a un destinatario y eventos a varios. Kafka es un log distribuido pensado para alto volumen y para releer el historial (replay); no necesitábamos replay y suma operar particiones y retención. En la matriz dio 88 contra 66.\u003c/p>","trampa":false},{"n":10,"seccion":"Comunicación y mensajería","pregunta":"¿Por qué asincrónico? ¿No era más simple REST entre servicios?","respuesta":"\u003cp>Más simple sí, pero acopla en el tiempo: si Logística está caída, la aprobación de una propuesta falla o se pierde el pedido. Además la consigna pide que Logística no invoque a los otros. Con colas hay desacople temporal y el que publica no conoce a quién escucha.\u003c/p>","trampa":false},{"n":11,"seccion":"Comunicación y mensajería","pregunta":"¿Qué garantía de entrega tienen?","respuesta":"\u003cp>\u003cstrong>Trampa:\u003c/strong> depende del flujo, y hay que decirlo así.\u003c/p>\n\u003cul>\u003cli>Pedido de entrega (Donaciones → Logística): \u003cstrong>at-least-once\u003c/strong>, con outbox, publisher confirms y \u003ccode>mandatory\u003c/code>, más idempotencia del lado de Logística.\u003c/li>\u003cli>Eventos de Incentivos: at-least-once con outbox.\u003c/li>\u003cli>Eventos de Donaciones hacia Notificaciones e Incentivos (por ejemplo «donación segmentada»): se publican \u003cstrong>después del commit, sin outbox\u003c/strong>. Si el servicio se cae justo ahí, ese aviso se pierde. Es best-effort.\u003c/li>\u003cli>Logística publica directo después del commit, sin outbox.\u003c/li>\u003c/ul>","trampa":true},{"n":12,"seccion":"Comunicación y mensajería","pregunta":"¿Qué problema resuelve el outbox? ¿Por qué no una transacción distribuida?","respuesta":"\u003cp>El dual-write: escribir en la base y en el broker no es atómico. Si se guarda el cambio y falla el envío, queda una donación asignada que nadie va a buscar. El outbox guarda el mensaje en una tabla de la misma base, en la misma transacción. Two-phase commit (XA) bloquea recursos y RabbitMQ no participa de XA; CDC con Debezium sumaba Kafka Connect.\u003c/p>","trampa":false},{"n":13,"seccion":"Comunicación y mensajería","pregunta":"Si el relay publica y se cae antes de marcar la fila como enviada, ¿qué pasa?","respuesta":"\u003cp>Al volver la publica otra vez: el mensaje sale duplicado. Por eso el outbox da at-least-once y no exactly-once, y el consumidor tiene que ser idempotente. Logística se fija si ya tiene una entrega para esa donación, respaldado por un índice único.\u003c/p>","trampa":false},{"n":14,"seccion":"Comunicación y mensajería","pregunta":"¿Exactly-once existe?","respuesta":"\u003cp>No como garantía de transporte. Lo que se logra es «efectivamente una vez»: entrega al menos una vez más procesamiento idempotente.\u003c/p>","trampa":false},{"n":15,"seccion":"Comunicación y mensajería","pregunta":"¿Cómo evitan procesar dos veces el mismo mensaje?","respuesta":"\u003cp>Patrón inbox (consumidor idempotente). En Notificaciones, un \u003ccode>INSERT … ON CONFLICT DO NOTHING\u003c/code> sobre el identificador del mensaje, en la misma transacción que procesa: si no insertó ninguna fila, ya estaba y se descarta. En Donaciones, tabla \u003ccode>evento_consumido\u003c/code> con clave única. \u003cstrong>Trampa:\u003c/strong> el \u003ccode>messageId\u003c/code> de los eventos de Donaciones es aleatorio por envío; si un reintento sale con otro id, el inbox de Notificaciones no lo detecta. Y un mensaje sin id se procesa sin deduplicar.\u003c/p>","trampa":true},{"n":16,"seccion":"Comunicación y mensajería","pregunta":"¿El orden de los mensajes está garantizado?","respuesta":"\u003cp>Solo dentro de una cola, con \u003ccode>single-active-consumer\u003c/code> y concurrencia 1. Entre colas distintas no. Lo que llega fuera de orden lo absorbe la máquina de estados: una transición inválida se rechaza. \u003cstrong>Trampa:\u003c/strong> en Incentivos, si la donación llega antes que el alta del donante, el mensaje va directo a la DLQ; el ADR proponía reintento con espera creciente y eso no se implementó.\u003c/p>","trampa":true},{"n":17,"seccion":"Comunicación y mensajería","pregunta":"¿Usan ack manual?","respuesta":"\u003cp>No. Es el modo AUTO del contenedor de Spring AMQP (el default), que no es el autoAck de RabbitMQ: confirma si el listener termina sin excepción y, si hay una excepción, hace nack y reencola salvo que se configure lo contrario.\u003c/p>","trampa":false},{"n":18,"seccion":"Comunicación y mensajería","pregunta":"¿Qué pasa con un mensaje que falla siempre (poison message)?","respuesta":"\u003cp>En Incentivos va a una dead-letter queue. En Notificaciones van a la DLQ solo los rechazos explícitos y los mensajes que no se pueden convertir; otra excepción se reencola. Hay una alerta cuando una DLQ tiene algo. \u003cstrong>Trampa:\u003c/strong> Donaciones y Logística \u003cstrong>no tienen DLQ\u003c/strong>. En Donaciones, el procesador de eventos de Logística captura la excepción y solo la loguea: ese evento se pierde.\u003c/p>","trampa":true},{"n":19,"seccion":"Comunicación y mensajería","pregunta":"¿Para qué sirve ShedLock?","respuesta":"\u003cp>Con dos réplicas, una tarea \u003ccode>@Scheduled\u003c/code> correría dos veces. ShedLock es un lock distribuido guardado en la base (JDBC o Mongo): la primera réplica que lo toma ejecuta y la otra saltea. El costo es elegir bien la duración del lock: si es larga y cae la réplica que lo tiene, la tarea se atrasa.\u003c/p>","trampa":false},{"n":20,"seccion":"Comunicación y mensajería","pregunta":"¿Qué pasa si se reinicia RabbitMQ?","respuesta":"\u003cp>\u003cstrong>Trampa:\u003c/strong> en el despliegue, RabbitMQ no tiene volumen. El outbox cubre la caída de un servicio, no la de RabbitMQ: lo que estaba esperando en una cola se pierde. Lo dijimos en el video. Se arregla con un volumen y, para más, con colas quorum.\u003c/p>","trampa":true},{"n":21,"seccion":"Comunicación y mensajería","pregunta":"¿Qué es el «broker» de Logística? ¿No es RabbitMQ?","respuesta":"\u003cp>Son dos cosas. RabbitMQ es el broker de mensajes. \u003ccode>LogisticaBroker\u003c/code> es un componente nuestro dentro de Donaciones que \u003cstrong>elige\u003c/strong> a qué proveedor de logística mandar el pedido y por qué canal (AMQP o HTTP): es un Strategy con adaptadores. La entrega 4 pedía poder sumar otros servicios de logística.\u003c/p>","trampa":false},{"n":22,"seccion":"Comunicación y mensajería","pregunta":"Un envío sin acuse, ¿lo mandan a otro proveedor?","respuesta":"\u003cp>No. Si no llegó el acuse no sabemos si llegó, así que es \u003cstrong>incierto\u003c/strong>: se reintenta con el mismo y el que recibe descarta el repetido. Solo un mensaje devuelto por el broker (no había cola) es un rechazo seguro y pasa al siguiente. Mandarlo a otro podría duplicar la entrega física.\u003c/p>","trampa":false},{"n":23,"seccion":"Persistencia","pregunta":"¿Por qué separar la clase de dominio de la entidad JPA?","respuesta":"\u003cp>Para que el ORM no condicione el modelo: sin constructores vacíos obligados, sin setters, sin anotaciones en el negocio. El dominio se prueba sin base. El costo: cada agregado se escribe dos veces más el mapper.\u003c/p>","trampa":false},{"n":24,"seccion":"Persistencia","pregunta":"¿Cómo persisten el patrón State?","respuesta":"\u003cp>Columna \u003ccode>estado_actual\u003c/code> con el enum como texto, más una tabla de historial con una fila por cambio. Al leer, un \u003ccode>switch\u003c/code> en el mapper instancia la clase del estado. \u003cstrong>Trampa:\u003c/strong> un ADR dice que se usa un \u003ccode>AttributeConverter\u003c/code>; ese converter no existe en el código. Vale el código.\u003c/p>","trampa":true},{"n":25,"seccion":"Persistencia","pregunta":"¿Qué estrategia de herencia usaron?","respuesta":"\u003cp>\u003ccode>JOINED\u003c/code> para \u003ccode>Persona\u003c/code> (humana y jurídica tienen datos muy distintos; normalizado, a costa de un join) y \u003ccode>SINGLE_TABLE\u003c/code> para \u003ccode>Necesidad\u003c/code> (extraordinaria y recurrente difieren en poco; una tabla, sin joins, con columnas nulas). No usamos \u003ccode>TABLE_PER_CLASS\u003c/code>.\u003c/p>","trampa":false},{"n":26,"seccion":"Persistencia","pregunta":"¿Qué es el problema N+1 y cómo lo trataron?","respuesta":"\u003cp>Traer una lista con una consulta y después una más por cada elemento para su relación. Lo tratamos con \u003ccode>default_batch_fetch_size=50\u003c/code>, relaciones lazy y listados en SQL nativo por página con las relaciones leídas por lote. No usamos \u003ccode>JOIN FETCH\u003c/code> porque un \u003ccode>JOIN FETCH\u003c/code> de una colección con paginación hace que Hibernate pagine en memoria. En GraphQL, \u003ccode>@BatchMapping\u003c/code>.\u003c/p>","trampa":false},{"n":27,"seccion":"Persistencia","pregunta":"¿Lazy o eager?","respuesta":"\u003cp>Marcamos \u003ccode>LAZY\u003c/code> casi todo. Con \u003ccode>open-in-view=false\u003c/code>, los adapters cargan lo que necesitan dentro de una transacción de solo lectura y devuelven objetos de dominio, así no hay \u003ccode>LazyInitializationException\u003c/code>. Quedan siete eager en Donaciones: cuatro colecciones explícitas y tres \u003ccode>@ManyToOne\u003c/code> sin \u003ccode>fetch\u003c/code>, que JPA trae eager por defecto.\u003c/p>","trampa":false},{"n":28,"seccion":"Persistencia","pregunta":"Dos personas tocan la misma donación a la vez. ¿Qué pasa?","respuesta":"\u003cp>Bloqueo optimista: la tabla tiene un campo de versión. El segundo que guarda encuentra que la versión cambió y recibe un error de modificación concurrente; no se pisan. Elegimos optimista porque los choques son raros y no queríamos tener filas bloqueadas. \u003cstrong>Trampa:\u003c/strong> \u003ccode>@Version\u003c/code> solo no alcanzaba, porque Hibernate no sube la versión si cambia solo una colección inversa (\u003ccode>mappedBy\u003c/code>); por eso hay un \u003ccode>UPDATE … WHERE version = ?\u003c/code> explícito. Y la carga original (\u003ccode>Donacion\u003c/code>) no tiene versión.\u003c/p>","trampa":true},{"n":29,"seccion":"Persistencia","pregunta":"¿Dónde están las transacciones?","respuesta":"\u003cp>En la capa de servicios de aplicación (\u003ccode>@Transactional\u003c/code>) y en los adapters de persistencia. \u003cstrong>Trampa:\u003c/strong> no todos los casos de uso la tienen: \u003ccode>cambiarEstado\u003c/code> y \u003ccode>vencer\u003c/code> de la donación independiente siguen sin \u003ccode>@Transactional\u003c/code> a nivel servicio. Está anotado como pendiente.\u003c/p>","trampa":true},{"n":30,"seccion":"Persistencia","pregunta":"¿Por qué Flyway y no \u003ccode>ddl-auto=update\u003c/code>?","respuesta":"\u003cp>Porque el esquema tiene que ser versionado, repetible y revisable. Con \u003ccode>validate\u003c/code>, Hibernate solo verifica. Hay 27 migraciones en Donaciones.\u003c/p>","trampa":false},{"n":31,"seccion":"Persistencia","pregunta":"Una base por servicio en el mismo motor: ¿eso es realmente «database per service»?","respuesta":"\u003cp>A nivel lógico sí: cada base tiene su rol dueño y a los demás se les quita el permiso de conectarse; no se puede hacer un join entre bases. A nivel físico comparten proceso: si el motor cae, caen las tres. Fue un trade-off por peso (unos 200 MB por motor adicional). Pasar a un motor por servicio es cambiar una URL.\u003c/p>","trampa":false},{"n":32,"seccion":"Persistencia","pregunta":"¿Por qué MongoDB en Logística? ¿Lo necesitaban?","respuesta":"\u003cp>\u003cstrong>Trampa:\u003c/strong> la respuesta honesta es que la entrega 5 lo pedía (persistencia políglota con un ODM). Dentro de eso, Logística era el mejor candidato: la entrega se lee entera con su historial y sus fotos, así que un documento es una sola lectura sin joins. El dominio relacional fuerte (propuestas, necesidades, asignaciones) se quedó en PostgreSQL.\u003c/p>","trampa":true},{"n":33,"seccion":"Persistencia","pregunta":"¿Embebido o referencia en Mongo?","respuesta":"\u003cp>Embebido lo que nace y muere con la entrega y se lee junto (destino, historial, fotos). Referencia lo que tiene ciclo de vida propio: la ruta, el camión, el chofer. No embebimos las entregas en la ruta porque una entrega existe antes que su ruta y puede cambiar de ruta.\u003c/p>","trampa":false},{"n":34,"seccion":"Persistencia","pregunta":"¿Mongo tiene transacciones?","respuesta":"\u003cp>Sí, multi-documento, pero requieren replica set. La planificación escribe rutas y entregas a la vez, así que corremos un replica set de un nodo. Dentro de un solo documento la escritura ya es atómica.\u003c/p>","trampa":false},{"n":35,"seccion":"Persistencia","pregunta":"¿Por qué Testcontainers y no H2?","respuesta":"\u003cp>H2 no se comporta como PostgreSQL: no soporta \u003ccode>SKIP LOCKED\u003c/code> ni \u003ccode>JSONB\u003c/code>, que usamos. Probar contra otra base da confianza falsa. El costo es que las pruebas tardan más y necesitan Docker.\u003c/p>","trampa":false},{"n":36,"seccion":"Patrones de diseño","pregunta":"¿Por qué State en la donación y un enum en la entrega? ¿No es inconsistente?","respuesta":"\u003cp>Fue a propósito y hay un ADR para cada una. En la donación independiente el \u003cstrong>comportamiento\u003c/strong> cambia según el estado (qué se puede hacer, qué evento se emite), y hay 8 estados: State evita condicionales repetidos. En la entrega el ciclo es casi lineal y pesó la simplicidad, la persistencia directa y el historial. Misma pregunta, dos contextos, dos respuestas.\u003c/p>","trampa":false},{"n":37,"seccion":"Patrones de diseño","pregunta":"¿Qué diferencia hay entre State y Strategy?","respuesta":"\u003cp>La estructura es la misma; cambia la intención. En State el objeto cambia de comportamiento solo, y los estados conocen las transiciones. En Strategy alguien de afuera elige un algoritmo intercambiable y las estrategias no se conocen entre sí.\u003c/p>","trampa":false},{"n":38,"seccion":"Patrones de diseño","pregunta":"¿Y entre Template Method y Strategy?","respuesta":"\u003cp>Template Method fija el esqueleto en la clase base y varía pasos \u003cstrong>por herencia\u003c/strong>. Strategy cambia el algoritmo entero \u003cstrong>por composición\u003c/strong>. En la asignación usamos los dos: cada algoritmo es un Template Method y el gestor los recibe como estrategias.\u003c/p>","trampa":false},{"n":39,"seccion":"Patrones de diseño","pregunta":"¿Cómo agrego un tercer algoritmo de asignación?","respuesta":"\u003cp>\u003cstrong>Trampa.\u003c/strong> La clase nueva es fácil: hereda de \u003ccode>AlgoritmoAsignacion\u003c/code> y define cómo ordena y cómo filtra. Pero el gestor hoy corre el primero y el segundo de la lista (\u003ccode>getFirst()\u003c/code> y \u003ccode>get(1)\u003c/code>), así que hay que tocarlo también. No cumple del todo abierto/cerrado; el arreglo es iterar la lista.\u003c/p>","trampa":true},{"n":40,"seccion":"Patrones de diseño","pregunta":"¿Qué es el double dispatch de Notificaciones y por qué no un \u003ccode>if\u003c/code>?","respuesta":"\u003cp>La notificación le dice al medio «mandá esto» y el medio le dice al emisor «mandame a mí, que soy un correo». El tipo se resuelve por polimorfismo dos veces. Un \u003ccode>instanceof\u003c/code> en el servicio rompería abierto/cerrado. \u003cstrong>Trampa:\u003c/strong> sumar un medio nuevo igual obliga a agregar un método en la interfaz del emisor, y el router conserva un \u003ccode>if\u003c/code> para distinguir WhatsApp de SMS.\u003c/p>","trampa":true},{"n":41,"seccion":"Patrones de diseño","pregunta":"¿\u003ccode>MisionFactory\u003c/code> es un Factory Method?","respuesta":"\u003cp>No, es una fábrica simple estática: centraliza la creación de las 6 misiones. Factory Method del GoF implica subclases que deciden qué crear.\u003c/p>","trampa":false},{"n":42,"seccion":"Patrones de diseño","pregunta":"¿Qué otros patrones hay?","respuesta":"\u003cp>Adapter (proveedores de logística, almacenes, canales de envío), Decorator (emisor con métricas), Repository, Observer (eventos de dominio de Spring), Builder; y arquitectónicos: API Gateway, BFF, database per service, Transactional Outbox, inbox, DLQ, réplica por evento, request asíncrono con callback, shared kernel.\u003c/p>","trampa":false},{"n":43,"seccion":"Patrones de diseño","pregunta":"¿Qué es un agregado y por qué se referencian por id?","respuesta":"\u003cp>Un grupo de objetos con una raíz que protege sus invariantes y que se guarda como una unidad. Entre agregados va solo el id para que cada transacción toque uno solo.\u003c/p>","trampa":false},{"n":44,"seccion":"Patrones de diseño","pregunta":"¿Modelo anémico o rico?","respuesta":"\u003cp>Rico: las reglas están en las entidades. \u003ccode>marcarNormalizada\u003c/code> valida el estado, \u003ccode>Entrega.llegarAPuerta\u003c/code> solo deja pasar si está en traslado. Los servicios orquestan, no deciden.\u003c/p>","trampa":false},{"n":45,"seccion":"Sitio, gateway y seguridad","pregunta":"¿Por qué no una SPA con React?","respuesta":"\u003cp>La entrega 6 pedía vistas generadas con un motor de plantillas. Además SSR nos deja guardar el token en el servidor, no suma un toolchain de frontend y lo esencial funciona sin JavaScript. El costo: cada interacción es un pedido al servidor.\u003c/p>","trampa":false},{"n":46,"seccion":"Sitio, gateway y seguridad","pregunta":"¿Qué es HTMX?","respuesta":"\u003cp>Una librería que, con atributos HTML, hace un pedido y reemplaza un fragmento de la página con el HTML que devuelve el servidor. El estado vive en el servidor (hipermedia), no en el navegador.\u003c/p>","trampa":false},{"n":47,"seccion":"Sitio, gateway y seguridad","pregunta":"¿El navegador tiene el token?","respuesta":"\u003cp>No. Lleva una cookie con el id de sesión; el token queda del lado del servidor. Es el patrón BFF: protege de que un script robe el token (XSS). \u003cstrong>Trampa:\u003c/strong> la sesión está en PostgreSQL, pero el access token lo guarda el servicio de clientes autorizados de Spring, que por defecto es \u003cstrong>en memoria\u003c/strong>. Con dos réplicas, si el pedido cae en la otra, puede no encontrar el token y mandar a ingresar de nuevo. El arreglo es el \u003ccode>JdbcOAuth2AuthorizedClientService\u003c/code>.\u003c/p>","trampa":true},{"n":48,"seccion":"Sitio, gateway y seguridad","pregunta":"¿Cómo es el login?","respuesta":"\u003cp>OpenID Connect con el flujo Authorization Code: el sitio redirige a Keycloak, el usuario ingresa ahí, vuelve con un código y el servidor lo canjea por tokens con su secreto. La contraseña nunca pasa por nuestros servicios.\u003c/p>","trampa":false},{"n":49,"seccion":"Sitio, gateway y seguridad","pregunta":"¿Autenticación y autorización son lo mismo?","respuesta":"\u003cp>No. Autenticar es saber quién es (Keycloak). Autorizar es decidir qué puede hacer: lo hace cada servicio con tres chequeos, rol, permiso y pertenencia del dato.\u003c/p>","trampa":false},{"n":50,"seccion":"Sitio, gateway y seguridad","pregunta":"¿Para qué validar el token dos veces?","respuesta":"\u003cp>Defensa en profundidad. Si alguien llega al servicio sin pasar por el gateway, igual lo rechaza. La validación es local, con la clave pública de Keycloak (JWKS): firma, vencimiento, emisor y audiencia. Descartamos consultar a Keycloak en cada pedido porque lo vuelve punto único de falla. \u003cstrong>Trampa:\u003c/strong> la seguridad viene \u003cstrong>apagada por defecto\u003c/strong> en la configuración y se enciende por variable; en Swarm y en Azure está encendida. En desarrollo con Compose corre apagada.\u003c/p>","trampa":true},{"n":51,"seccion":"Sitio, gateway y seguridad","pregunta":"¿Cómo revocan un token JWT?","respuesta":"\u003cp>No se puede revocar un access token ya emitido: por eso dura 15 minutos. Al salir se corta la sesión del sitio y la de Keycloak. Keycloak emite refresh tokens y los rota, pero el sitio no los usa: cuando el token vence, vuelve a pasar por Keycloak.\u003c/p>","trampa":false},{"n":52,"seccion":"Sitio, gateway y seguridad","pregunta":"¿Qué algoritmo de rate limiting usan?","respuesta":"\u003cp>Token bucket con Bucket4j: una cubeta con fichas que se recargan gradualmente. A diferencia de la ventana fija, no deja pasar el doble en el borde entre dos ventanas.\u003c/p>","trampa":false},{"n":53,"seccion":"Sitio, gateway y seguridad","pregunta":"¿Por qué Redis?","respuesta":"\u003cp>Porque con dos réplicas del gateway, si cada una cuenta en su memoria, el límite real es el doble. Redis es el estado compartido.\u003c/p>","trampa":false},{"n":54,"seccion":"Sitio, gateway y seguridad","pregunta":"Si se cae Redis, ¿no quedan sin protección?","respuesta":"\u003cp>Sí, mientras dure: es fail-open. Lo elegimos a conciencia, para que el contador no pueda dejar al sitio sin servicio, y hay una alerta que avisa.\u003c/p>","trampa":false},{"n":55,"seccion":"Sitio, gateway y seguridad","pregunta":"¿El límite por IP funciona en el despliegue?","respuesta":"\u003cp>\u003cstrong>Trampa:\u003c/strong> a medias. El routing mesh de Swarm reemplaza la IP del visitante, así que los anónimos comparten una cubeta. Las cuentas tienen la suya.\u003c/p>","trampa":true},{"n":56,"seccion":"Sitio, gateway y seguridad","pregunta":"Una consulta GraphQL, ¿cuenta como lectura?","respuesta":"\u003cp>\u003cstrong>Trampa:\u003c/strong> el ADR dice que sí, pero el limitador clasifica por método HTTP y GraphQL va por \u003ccode>POST\u003c/code>, así que consume el cupo de \u003cstrong>escrituras\u003c/strong> (60 por minuto con cuenta, 30 por IP). Es una divergencia entre el documento y el código que detectamos; el arreglo es clasificar esa ruta como lectura.\u003c/p>","trampa":true},{"n":57,"seccion":"Sitio, gateway y seguridad","pregunta":"¿Por qué GraphQL y no gRPC?","respuesta":"\u003cp>La entrega 7 daba a elegir. gRPC es RPC binario con Protobuf sobre HTTP/2, con streaming, pensado para comunicación entre servicios; nuestro único candidato era la posición del camión y no teníamos un canal en tiempo real. GraphQL resolvía algo que sí teníamos: listados públicos con filtros donde el cliente elige los campos. Además el gateway WebMVC no enruta gRPC.\u003c/p>","trampa":false},{"n":58,"seccion":"Sitio, gateway y seguridad","pregunta":"¿Cuándo conviene GraphQL sobre REST?","respuesta":"\u003cp>Cuando distintos clientes necesitan distintas formas del mismo dato: evita traer de más (over-fetching) y hacer varios pedidos (under-fetching). REST conviene para operaciones y para cachear por URL. Por eso lo dejamos solo para leer.\u003c/p>","trampa":false},{"n":59,"seccion":"Sitio, gateway y seguridad","pregunta":"¿Por qué solo lectura?","respuesta":"\u003cp>Una mutación tendría que repetir las validaciones, el outbox y la idempotencia que ya tienen las escrituras por REST, o saltearlas.\u003c/p>","trampa":false},{"n":60,"seccion":"Sitio, gateway y seguridad","pregunta":"¿Cómo evitan que una consulta GraphQL tumbe el servicio?","respuesta":"\u003cp>Límites medidos antes de ejecutar: profundidad 6, 100 campos, 5 consultas raíz, página máxima de 50 y timeout de 5 segundos. Introspección apagada. \u003cstrong>Trampa:\u003c/strong> la complejidad cuenta campos, no filas, y el timeout corta la respuesta pero la consulta puede seguir en la base.\u003c/p>","trampa":true},{"n":61,"seccion":"Sitio, gateway y seguridad","pregunta":"¿Y el CSRF?","respuesta":"\u003cp>Activo. Los formularios llevan el token y HTMX los envía porque los \u003ccode>hx-post\u003c/code> van sobre formularios reales.\u003c/p>","trampa":false},{"n":62,"seccion":"Despliegue, operación y pruebas","pregunta":"¿Por qué Swarm y no Kubernetes?","respuesta":"\u003cp>Plazo. El plan original era Kubernetes; armarlo costaba unos seis días-persona. Swarm usa los mismos archivos de Compose y los healthchecks que ya teníamos. Para un solo servidor, Kubernetes era más de lo necesario. \u003cstrong>Trampa:\u003c/strong> en la matriz, replicar todo sacó el menor puntaje (3,15 contra 3,85 de replicar solo el gateway); lo elegimos igual por escalabilidad y aprendizaje, y eso nos obligó a sumar ShedLock y \u003ccode>single-active-consumer\u003c/code>.\u003c/p>","trampa":true},{"n":63,"seccion":"Despliegue, operación y pruebas","pregunta":"¿Qué descubrieron con la prueba de caos?","respuesta":"\u003cp>Que Swarm detecta enseguida un proceso muerto (vuelve en 27 s, cero pedidos fallidos) y tarda con uno colgado (28 s en sacarlo, 5 de 35 fallidos). Un proceso colgado solo lo detecta el healthcheck.\u003c/p>","trampa":false},{"n":64,"seccion":"Despliegue, operación y pruebas","pregunta":"¿Cómo siguen un pedido entre servicios?","respuesta":"\u003cp>Trazabilidad distribuida: un identificador de traza que crea el sitio, propaga el gateway por header y viaja también en los mensajes. En Grafana se busca y aparecen juntos los logs de todos los servicios. \u003cstrong>Trampa:\u003c/strong> por RabbitMQ el id viaja en un header propio, no en el estándar W3C \u003ccode>traceparent\u003c/code>; el tramo Donaciones → Incentivos está verificado y, el 20/12 en local, también Donaciones → Notificaciones y Donaciones → Logística (una sola traza de 44 tramos en Tempo). El sitio no aparece en la traza.\u003c/p>","trampa":true},{"n":65,"seccion":"Despliegue, operación y pruebas","pregunta":"¿Qué son las tres señales de observabilidad?","respuesta":"\u003cp>Métricas (cuánto), logs (qué pasó) y trazas (por dónde pasó). Las tres salen por OTLP.\u003c/p>","trampa":false},{"n":66,"seccion":"Despliegue, operación y pruebas","pregunta":"¿Cuál es la cobertura?","respuesta":"\u003cp>\u003cstrong>Trampa:\u003c/strong> no tenemos una cifra global medida para citar. Lo que hay es un quality gate de SonarCloud que exige cobertura en el código nuevo y bloquea el pull request. Unas 4.200 pruebas, contadas por anotación.\u003c/p>","trampa":true},{"n":67,"seccion":"Despliegue, operación y pruebas","pregunta":"¿Qué es una prueba de contrato?","respuesta":"\u003cp>Compara la API real con su especificación OpenAPI y falla si dejan de coincidir. Evita romper a quien consume.\u003c/p>","trampa":false},{"n":68,"seccion":"Despliegue, operación y pruebas","pregunta":"¿Qué prueban con ArchUnit?","respuesta":"\u003cp>Reglas de arquitectura como pruebas: que un controlador no acceda a un repositorio, que el dominio no dependa de infraestructura, que cada resolver de GraphQL tenga su regla de acceso.\u003c/p>","trampa":false},{"n":69,"seccion":"Despliegue, operación y pruebas","pregunta":"¿El despliegue está probado?","respuesta":"\u003cp>Sí: en Azure, el 13 y el 14 de diciembre, con dos réplicas, HTTPS con Let's Encrypt e ingreso desde afuera. \u003cstrong>Trampa:\u003c/strong> los 21 casos de la planilla (15 del sitio y 6 automáticos) se ejecutaron el 13/12 en local (Swarm, y Compose para CA-01 y CA-06); esa fue la primera grabación, después reemplazada. La demo del video final sí se grabó contra el sitio de Azure, pero la planilla no se volvió a correr ahí. Sin probar en Azure: las fotos de recepción desde el navegador, el ingreso con Google y un reinicio de la máquina con los volúmenes.\u003c/p>","trampa":true},{"n":70,"seccion":"Proceso y trabajo en grupo","pregunta":"¿Cuánto hizo la IA y cuánto ustedes?","respuesta":"\u003cp>Usamos asistentes de IA para escribir código y documentación, con reglas escritas: \u003ccode>AGENTS.md\u003c/code> fija invariantes, quality gates y que \u003cstrong>solo un integrante humano, nunca la IA,\u003c/strong> acepta una decisión. Cada cambio pasa por pull request con revisión, pruebas y SonarCloud; «lo hizo la IA» no vale como justificación. La prueba de que entendemos lo hecho es esta defensa: podemos explicar cada decisión, lo descartado y el costo.\u003c/p>","trampa":false},{"n":71,"seccion":"Proceso y trabajo en grupo","pregunta":"¿Cómo se organizaron?","respuesta":"\u003cp>Por servicio y por fortalezas, con ramas por entrega, pull requests y un pipeline de integración continua común. Las decisiones grandes se escribían como ADR con alternativas.\u003c/p>","trampa":false},{"n":72,"seccion":"Proceso y trabajo en grupo","pregunta":"¿Qué harían distinto?","respuesta":"\u003cp>Tres cosas: outbox en \u003cstrong>todos\u003c/strong> los publicadores (hoy es desparejo), DLQ en todos los consumidores, y menos alcance por entrega para cerrar la revisión formal de los ADR. Y arrancar con un monolito modular si la consigna no pidiera desplegar por separado.\u003c/p>","trampa":false},{"n":73,"seccion":"Proceso y trabajo en grupo","pregunta":"¿Qué quedó simulado o afuera?","respuesta":"\u003cp>Los envíos reales (correo, SMS, WhatsApp), el proveedor de planificación, la posición del camión, la red social de n8n. El orden de las paradas no es geográfico. Un bien que el sistema no reconoce queda esperando revisión y todavía no hay pantalla para resolverlo. El crypto-shredding está diseñado y no implementado: lo vigente es anonimización por sobrescritura.\u003c/p>","trampa":false},{"n":74,"seccion":"Proceso y trabajo en grupo","pregunta":"¿Implementaron el derecho al olvido?","respuesta":"\u003cp>\u003cstrong>Trampa:\u003c/strong> hay anonimización: los datos personales se sobrescriben. El crypto-shredding (cifrar con una clave por persona y borrar la clave) está en un ADR propuesto y quedó como deuda técnica. La anonimización no alcanza a las copias en otros servicios ni a los backups.\u003c/p>","trampa":true}];
+const CLAVE = 'donatrack-simulacro-v1';
+const $ = (id) => document.getElementById(id);
+let notas = {};
+try { notas = JSON.parse(localStorage.getItem(CLAVE)) || {}; } catch { notas = {}; }
+const guardar = () => { try { localStorage.setItem(CLAVE, JSON.stringify(notas)); } catch {} };
+
+const temas = [...new Set(PREGUNTAS.map((p) => p.seccion))];
+const floja = (p) => notas[p.n] !== 2;
+
+function pintarArmado() {
+  $('temas').innerHTML = temas.map((t, i) => {
+    const deEste = PREGUNTAS.filter((p) => p.seccion === t);
+    const sabidas = deEste.filter((p) => notas[p.n] === 2).length;
+    return `<label><input type="checkbox" value="${i}" checked> ${t} <small>${sabidas}/${deEste.length}</small></label>`;
+  }).join('');
+  const dominadas = PREGUNTAS.filter((p) => notas[p.n] === 2).length;
+  $('cuantasFlojas').textContent = `(${PREGUNTAS.length - dominadas})`;
+  $('estado').textContent = `Dominás ${dominadas} de ${PREGUNTAS.length}.`;
+}
+
+const elegido = (nombre) => document.querySelector(`input[name="${nombre}"]:checked`).value;
+const mezclar = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+let cola = [], indice = 0, resultado = [], reloj = null, mostrada = false;
+
+function armarRonda(lista) {
+  if (!lista) {
+    const activos = [...document.querySelectorAll('#temas input:checked')].map((c) => temas[Number(c.value)]);
+    lista = PREGUNTAS.filter((p) => activos.includes(p.seccion));
+    const cuales = elegido('cuales');
+    if (cuales === 'trampas') lista = lista.filter((p) => p.trampa);
+    if (cuales === 'flojas') lista = lista.filter(floja);
+    lista = mezclar([...lista]);
+    const largo = Number(elegido('largo'));
+    if (largo) lista = lista.slice(0, largo);
+  }
+  if (!lista.length) { $('estado').textContent = 'No hay preguntas con esos filtros.'; return; }
+  cola = lista; indice = 0; resultado = [];
+  $('armado').hidden = true; $('cierre').hidden = true; $('ronda').hidden = false;
+  mostrar();
+}
+
+function mostrar() {
+  const p = cola[indice];
+  mostrada = false;
+  $('cuenta').textContent = `Pregunta ${indice + 1} de ${cola.length}`;
+  $('tema').textContent = p.seccion;
+  $('esTrampa').hidden = true;
+  $('pregunta').innerHTML = p.pregunta;
+  $('respuesta').innerHTML = p.respuesta;
+  $('antes').hidden = false; $('despues').hidden = true;
+  arrancarReloj();
+  $('ver').focus();
+}
+
+function arrancarReloj() {
+  clearInterval(reloj);
+  const total = Number(elegido('tiempo'));
+  const barra = $('reloj'), relleno = barra.firstElementChild;
+  barra.hidden = !total; barra.classList.remove('fin');
+  $('segundos').textContent = '';
+  if (!total) return;
+  const inicio = Date.now();
+  const paso = () => {
+    const queda = total - (Date.now() - inicio) / 1000;
+    relleno.style.transform = `scaleX(${Math.max(queda, 0) / total})`;
+    $('segundos').textContent = queda > 0 ? `${Math.ceil(queda)} s` : 'Tiempo: redondeá la idea';
+    if (queda <= 0) { barra.classList.add('fin'); clearInterval(reloj); }
+  };
+  paso(); reloj = setInterval(paso, 200);
+}
+
+function revelar() {
+  if (mostrada) return;
+  mostrada = true; clearInterval(reloj);
+  $('esTrampa').hidden = !cola[indice].trampa;
+  $('antes').hidden = true; $('despues').hidden = false;
+  document.querySelector('.nota button').focus();
+}
+
+function calificar(nota) {
+  const p = cola[indice];
+  notas[p.n] = nota; guardar();
+  resultado.push({ p, nota });
+  indice++;
+  if (indice < cola.length) mostrar(); else cerrar();
+}
+
+function cerrar() {
+  clearInterval(reloj);
+  $('ronda').hidden = true; $('cierre').hidden = false;
+  const bien = resultado.filter((r) => r.nota === 2).length;
+  const medias = resultado.filter((r) => r.nota === 1).length;
+  $('total').textContent = resultado.length ? `${bien} de ${resultado.length}` : 'Sin respuestas';
+  $('detalle').textContent = resultado.length ? `${medias} a medias, ${resultado.length - bien - medias} sin saber.` : '';
+  const flojas = resultado.filter((r) => r.nota < 2);
+  $('cajaFlojas').hidden = !flojas.length; $('repetir').hidden = !flojas.length;
+  $('flojas').innerHTML = flojas.map((r) => `<li><strong>${r.p.n}.</strong> ${r.p.pregunta}</li>`).join('');
+  pintarArmado();
+}
+
+$('empezar').onclick = () => armarRonda();
+$('ver').onclick = revelar;
+$('salir').onclick = cerrar;
+$('repetir').onclick = () => armarRonda(mezclar(resultado.filter((r) => r.nota < 2).map((r) => r.p)));
+$('volver').onclick = () => { $('cierre').hidden = true; $('armado').hidden = false; };
+$('borrar').onclick = () => { if (confirm('¿Borrar el progreso guardado en este navegador?')) { notas = {}; guardar(); pintarArmado(); } };
+document.querySelectorAll('.nota button').forEach((b) => { b.onclick = () => calificar(Number(b.dataset.nota)); });
+document.addEventListener('keydown', (e) => {
+  if ($('ronda').hidden || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!mostrada && e.code === 'Space') { e.preventDefault(); revelar(); }
+  else if (mostrada && ['1', '2', '3'].includes(e.key)) calificar([2, 1, 0][Number(e.key) - 1]);
+});
+pintarArmado();
+</script>
+</main></body></html>

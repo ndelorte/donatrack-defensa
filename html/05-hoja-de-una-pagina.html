@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Hoja de una página · DonaTrack</title><style>
+:root{--fondo:#faf3dc;--papel:#fffaea;--tinta:#26251f;--suave:#6b6757;--linea:#d9cfae;--verde:#2c6e36;--naranja:#c8571b;--codigo:#efe6c6}
+@media (prefers-color-scheme:dark){:root{--fondo:#1c1b17;--papel:#24231e;--tinta:#efe9d6;--suave:#a8a290;--linea:#3d3a30;--verde:#8fd07f;--naranja:#f0935a;--codigo:#2f2d26}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--tinta);font:16px/1.6 -apple-system,"Segoe UI",Inter,system-ui,sans-serif}
+nav{position:sticky;top:0;z-index:2;background:var(--tinta);padding:.6rem 1rem;display:flex;gap:1rem;flex-wrap:wrap;font-size:.9rem}
+nav a{color:var(--fondo);text-decoration:none;opacity:.75}nav a.aqui,nav a:hover{opacity:1;text-decoration:underline}
+main{max-width:60rem;margin:0 auto;padding:1.5rem 1.25rem 5rem}
+h1{font-size:2rem;line-height:1.2;margin:.5rem 0 1rem}
+h2{font-size:1.4rem;margin:2.5rem 0 .75rem;padding-bottom:.3rem;border-bottom:2px solid var(--tinta)}
+h3{font-size:1.1rem;margin:1.75rem 0 .5rem;color:var(--verde)}
+p,li{text-wrap:pretty}a{color:var(--verde)}
+strong{font-weight:650}
+code{font:.88em ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--codigo);padding:.1em .3em;border-radius:3px}
+pre{background:var(--tinta);color:var(--fondo);padding:1rem;border-radius:6px;overflow-x:auto;font-size:.82rem;line-height:1.45}
+pre code{background:none;padding:0;color:inherit}
+blockquote{margin:1rem 0;padding:.6rem 1rem;border-left:4px solid var(--naranja);background:var(--papel);color:var(--suave)}
+blockquote p{margin:.3rem 0}
+.tabla{overflow-x:auto;margin:1rem 0}
+table{border-collapse:collapse;width:100%;font-size:.92rem;background:var(--papel)}
+th,td{border:1px solid var(--linea);padding:.45rem .6rem;text-align:left;vertical-align:top}
+th{background:var(--codigo);font-size:.8rem;text-transform:uppercase;letter-spacing:.03em}
+@media print{nav{display:none}body{background:#fff;color:#000;font-size:10.5pt}main{max-width:none;padding:0}h2{break-after:avoid}tr,blockquote,pre{break-inside:avoid}.tabla{overflow:visible}a{color:inherit;text-decoration:none}}
+@page{margin:14mm}
+</style></head>
+<body><nav><a href="index.html">Inicio</a><a href="01-guia-de-defensa.html">Guía de defensa</a><a href="02-preguntas-trampa.html">Preguntas trampa</a><a href="03-puntos-debiles.html">Puntos débiles</a><a href="04-mapa-conceptos-materia.html">Conceptos de la materia</a><a href="05-hoja-de-una-pagina.html" class="aqui">Hoja de una página</a><a href="07-flujos.html">Flujos</a><a href="08-casos-limite.html">Casos límite</a><a href="09-charla-con-el-profesor.html">La charla con el profesor</a><a href="simulacro.html">Simulacro</a></nav><main><h1 id="donatrack-hoja-de-una-pagina">DonaTrack · Hoja de una página</h1>
+<p><strong>Fórmula:</strong> elegimos → descartamos → por qué → qué cuesta.</p>
+<p><strong>Sistema:</strong> sigue una donación del depósito a la organización. 4 usuarios (visitante, donante, organización, administración). Microservicios + API Gateway + cliente liviano SSR. Sincrónico desde el navegador; entre servicios, eventos por RabbitMQ (salvo tres llamadas HTTP: adaptador alternativo del broker, callback de planificación y webhook a n8n). Una base por servicio.</p>
+<p><strong>Atributos:</strong> confiabilidad · seguridad · disponibilidad · observabilidad.</p>
+<p><strong>Stack:</strong> Java 21 · Spring Boot 4.0.10 · Spring Cloud 2025.1.1 · Thymeleaf + HTMX · Spring Cloud Gateway WebMVC · Bucket4j + Redis 7.4 · PostgreSQL 16 + JPA/Hibernate + Flyway · MongoDB 7 + Spring Data MongoDB · RabbitMQ 3.13 · Keycloak 26 (OIDC) · MinIO · Spring for GraphQL · ShedLock · OpenTelemetry + grafana/otel-lgtm · n8n · Docker Swarm + Caddy en Azure (B4as_v2, 4 vCPU, 16 GB).</p>
+<h2 id="las-doce-en-una-linea">Las doce, en una línea</h2>
+<ol><li><strong>Microservicios</strong> con puertos y adaptadores ✗ monolito modular, hexagonal estricta — desplegar Logística sola.</li><li><strong>Base por servicio, mismo motor</strong> ✗ un esquema por servicio, un motor por servicio — aislar sin pesar.</li><li><strong>RabbitMQ</strong> ✗ polling, Feign, Kafka — Logística no invoca a nadie; desacople temporal.</li><li><strong>Outbox</strong> ✗ publicar directo, CDC, 2PC — evita el dual-write.</li><li><strong>MongoDB</strong> en Logística ✗ Couchbase, DynamoDB — E5 lo pedía; un documento, una lectura.</li><li><strong>SSR Thymeleaf + HTMX</strong> ✗ SPA, Node — E6 pedía plantillas; token en el servidor.</li><li><strong>Keycloak</strong> ✗ servidor propio — no escribir seguridad a mano.</li><li><strong>JWT en doble capa</strong> ✗ solo el gateway — defensa en profundidad.</li><li><strong>Rate limit token bucket en Redis</strong> ✗ en memoria, solo IP — réplicas comparten cupo.</li><li><strong>GraphQL solo lectura</strong> ✗ gRPC, mutaciones — sin canal en tiempo real.</li><li><strong>OTel + LGTM</strong> ✗ ELK, 4 contenedores — lo más liviano para 3 señales.</li><li><strong>Swarm de un nodo</strong> ✗ Kubernetes — plazo (unos 6 días-persona).</li></ol>
+<h2 id="patrones">Patrones</h2>
+<p>State (donación independiente, 8 estados) · enum con métodos (entrega, 7 estados) · Template Method (algoritmos, misiones) · Strategy (gestor, proveedores) · Double dispatch (medios de contacto) · Adapter · Decorator · Simple Factory · Repository · Outbox · Inbox · DLQ · API Gateway · BFF.</p>
+<h2 id="cifras">Cifras</h2>
+<div class="tabla"><table><tbody><tr><td>Rate limit</td><td>300 lect. / 60 escr. por minuto con cuenta · 120 / 30 por IP · <code>429</code> + <code>Retry-After</code></td></tr><tr><td>Token</td><td>15 minutos · sesión 30 min de inactividad</td></tr><tr><td>GraphQL</td><td>página ≤ 50 · profundidad 6 · 100 campos · 5 raíces · 5 s</td></tr><tr><td>Outbox</td><td>relay cada 10 s (1 s en el despliegue) · 5 intentos · backoff 30 s × 2ⁿ</td></tr><tr><td>Asignación</td><td>2 algoritmos · hasta 10 propuestas por corrida</td></tr><tr><td>Logística</td><td>planifica 2 AM · lotes de 100 · posición cada 30 s (en el servidor) · URL de foto firmada 5 min</td></tr><tr><td>Incentivos</td><td>4 tipos de misión · 6 misiones · 3 categorías</td></tr><tr><td>Contacto</td><td>5 por hora por correo · 20 por día por IP</td></tr><tr><td>Caos</td><td>muerta: 27 s, 0 fallos · congelada: 28 s, 5 de 35 fallidos</td></tr><tr><td>Despliegue</td><td>2 réplicas de 6 módulos · casi 12 GB de tope · 16 GB de VM</td></tr><tr><td>Pruebas</td><td>~4.200 · 21 casos (15 + 6) · 27 migraciones en Donaciones</td></tr><tr><td>Documentación</td><td>~180 ADR (49 aceptados) · 134 operaciones de API · 26 casos de uso · 53 tablas en PostgreSQL</td></tr><tr><td>Video</td><td>31:49 en YouTube (guion: 31:48) · mi bloque: Donaciones por dentro (3:24)</td></tr></tbody></table></div>
+<h2 id="seis-trampas-que-hay-que-tener-listas">Seis trampas que hay que tener listas</h2>
+<ol><li><strong>Garantía de entrega:</strong> depende del flujo. Outbox solo en el pedido de entrega y en Incentivos; el resto, después del commit.</li><li><strong>Alta disponibilidad:</strong> no. Réplicas de proceso en un nodo.</li><li><strong>Tercer algoritmo:</strong> clase nueva <strong>y</strong> tocar el gestor (<code>getFirst</code>, <code>get(1)</code>).</li><li><strong>GraphQL y rate limit:</strong> va por POST, cuenta como escritura.</li><li><strong>Crypto-shredding:</strong> diseñado, no implementado; hay anonimización.</li><li><strong>Token en el servidor:</strong> sí, pero en memoria de cada réplica, no en la base de sesiones.</li></ol>
+<h2 id="mi-bloque-en-6-frases">Mi bloque en 6 frases</h2>
+<ol><li>Donaciones está dividido en paquetes por tema; el centro es el agregado donación.</li><li>La carga pasa por cargada, normalizada y segmentada; el agregado protege sus estados y deja historial y eventos de dominio.</li><li>Se parte en donaciones independientes por tipo de bien (subcategoría, estado, vencimiento y unidad), con campo de versión para concurrencia optimista; al asignar, si sobra cantidad, se fragmenta.</li><li>La asignación es un método plantilla: la base recorre y arma propuestas; cada algoritmo ordena y filtra.</li><li>Una persona aprueba; el sistema propone, no decide.</li><li>Al aprobar, el pedido de entrega se guarda por outbox en la misma transacción: confiabilidad a cambio de unos segundos y posibles duplicados.</li></ol></main></body></html>
